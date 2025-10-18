@@ -1,0 +1,31 @@
+members:
+  - name: Ken
+    allergies: [peanut]
+    dislikes: [celery]
+    diet: [high-protein, low-carb]
+    health_notes: "轻度胃酸，晚餐清淡，少油少辣"
+    sleep: { bed: "23:30", wake: "07:30" }
+    tags: [dad, work-from-home]
+  - name: Alice
+    diet: [vegetarian]
+    sleep: { bed: "22:00", wake: "06:30" }
+inventory:
+  - name: 鸡蛋
+    qty: 12
+    unit: 个
+    location: 冰箱上层
+    tags: [早餐]
+  - name: 牛奶
+    qty: 1
+    unit: 瓶
+    location: 冰箱门
+events:
+  - id: "2025-10-20-dentist-ken"
+    title: "Ken 牙医复诊"
+    when: "2025-10-20 15:00"
+    who: ["Ken"]
+    notes: "带保险卡"
+faq:
+  - slug: wifi-reset
+    q: "如何重置WiFi"
+    a: "长按路由器复位键10秒"
