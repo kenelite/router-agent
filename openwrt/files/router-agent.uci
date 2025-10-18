@@ -1,0 +1,32 @@
+config core 'core'
+  option listen '127.0.0.1:9101'    # recommend local-only
+  option db '/etc/router-agent/memory.db'
+  option token 'change-me-token'    # Authorization: Bearer ...
+
+config llm 'llm'
+  option provider 'local'           # openai, ollama, local
+  option endpoint ''                # OpenAI API URL or Ollama server URL
+  option model 'llama2'             # Model name
+  option api_key ''                 # OpenAI API key (if using OpenAI)
+
+config homeassistant 'homeassistant'
+  option mqtt_broker ''             # MQTT broker address (e.g., 192.168.1.100:1883)
+  option rest_url ''                # HA REST API URL (e.g., http://192.168.1.100:8123/api)
+  option token ''                   # HA long-lived access token
+
+config telegram 'telegram'
+  option bot_token ''               # Bot token from @BotFather
+  option chat_ids ''                # Allowed chat IDs (comma-separated)
+
+config nutrition 'nutrition'
+  option usda_api_key ''            # USDA FoodData Central API key
+  option openfoodfacts_api ''        # OpenFoodFacts API key (optional)
+
+config voice 'voice'
+  option stt_provider 'whisper'      # whisper, ollama, vosk
+  option tts_provider 'openai'       # openai, piper, espeak
+  option audio_device ''            # Audio device path
+  option wake_word 'hey router'      # Wake word for activation
+
+config alerts 'alerts'
+  option inventory_check_time '09:00' # Daily check time

@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Home AI Center</title></head>
+<body>
+<h2>Home AI Center</h2>
+<form onsubmit="event.preventDefault(); ask();">
+  User <input id="u" value="ken"> Q <input id="q" value="今晚吃什么?">
+  <button>Ask</button>
+</form>
+<pre id="out"></pre>
+<script>
+async function ask(){
+  const res = await fetch('/api/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:document.getElementById('u').value,q:document.getElementById('q').value})});
+  const j = await res.json();
+  document.getElementById('out').textContent = JSON.stringify(j,null,2);
+}
+</script>
+</body></html>
